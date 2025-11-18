@@ -63,7 +63,8 @@ resource "aws_eks_cluster" "demo1" {
   role_arn = aws_iam_role.demo1_cluster.arn
 
   vpc_config {
-    subnet_ids = var.eks_subnets
+    subnet_ids                     = var.eks_subnets
+    endpoint_config_public_access  = false
   }
 
   depends_on = [
