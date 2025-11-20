@@ -62,6 +62,8 @@ resource "aws_eks_cluster" "demo1" {
   name     = "demo1-eks"
   role_arn = aws_iam_role.demo1_cluster.arn
 
+  enabled_cluster_log_types = ["api", "audit"]
+
   vpc_config {
     subnet_ids = var.eks_subnets
   }
