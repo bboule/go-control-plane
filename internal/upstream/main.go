@@ -17,6 +17,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"html/template"
 	"log"
 	"net/http"
 )
@@ -32,8 +33,9 @@ func main() {
 	flag.Parse()
 
 	log.Printf("upstream listening HTTP/1.1 on %d\n", upstreamPort)
+	tmpl := template.Must(template.New("response").Parse("{{.}}"))
 	http.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
-		if _, err := w.Write([]byte(hello)); err != nil {
+		if err := tmpl.Execute(w, hello); err != nil {
 			log.Println(err)
 		}
 	})
