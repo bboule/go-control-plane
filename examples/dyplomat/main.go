@@ -44,7 +44,7 @@ func main() {
 	snapshotCache = cache.NewSnapshotCache(false, cache.IDHash{}, nil)
 	server := xds.NewServer(context.Background(), snapshotCache, nil)
 	grpcServer := grpc.NewServer()
-	lis, _ := net.Listen("tcp", ":8080")
+	lis, _ := net.Listen("tcp", "127.0.0.1:8080")
 
 	discoverygrpc.RegisterAggregatedDiscoveryServiceServer(grpcServer, server)
 	endpointservice.RegisterEndpointDiscoveryServiceServer(grpcServer, server)
