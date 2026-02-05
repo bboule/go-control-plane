@@ -9,6 +9,7 @@ import (
 	"github.com/envoyproxy/go-control-plane/pkg/resource/v3"
 
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials"
 
 	core "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
 	endpointv3 "github.com/envoyproxy/go-control-plane/envoy/config/endpoint/v3"
@@ -43,7 +44,15 @@ func main() {
 	version = 0
 	snapshotCache = cache.NewSnapshotCache(false, cache.IDHash{}, nil)
 	server := xds.NewServer(context.Background(), snapshotCache, nil)
-	grpcServer := grpc.NewServer()
+	
+	// Create TLS credentials for secure gRPC connection
+	creds, err := credentials.NewServerTLSFromFile("cert.pem", "cert.key")
+	if err != nil {
+		fmt.Printf("Failed to create TLS credentials: %v", err)
+		return
+	}
+	
+	grpcServer := grpc.NewServer(grpc.Creds(creds))
 	lis, _ := net.Listen("tcp", ":8080")
 
 	discoverygrpc.RegisterAggregatedDiscoveryServiceServer(grpcServer, server)
